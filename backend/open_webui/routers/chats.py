@@ -57,6 +57,8 @@ async def get_session_user_chat_list(
     page: Optional[int] = None,
     include_pinned: Optional[bool] = False,
     include_folders: Optional[bool] = False,
+    created_after: Optional[int] = None,
+    created_before: Optional[int] = None,
     db: AsyncSession = Depends(get_async_session),
 ):
     try:
@@ -70,6 +72,8 @@ async def get_session_user_chat_list(
                 include_pinned=include_pinned,
                 skip=skip,
                 limit=limit,
+                created_after=created_after,
+                created_before=created_before,
                 db=db,
             )
         else:
@@ -77,6 +81,8 @@ async def get_session_user_chat_list(
                 user.id,
                 include_folders=include_folders,
                 include_pinned=include_pinned,
+                created_after=created_after,
+                created_before=created_before,
                 db=db,
             )
     except Exception as e:
